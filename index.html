@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b21">
+  <meta name="description" content="Explore os veículos disponíveis na Porto Alegre Veículos. Veja fotos, compare modelos e fale com a equipe.">
+  <title>Porto Alegre Veículos | Seu próximo carro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.veiculoz.com.br">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --asfalto: #171b21;
+      --grafite: #252c35;
+      --fundo: #f4f5f7;
+      --branco: #fff;
+      --sinal: #e8590c;
+      --sinal-escuro: #bd4300;
+      --texto: #2b313a;
+      --mudo: #6a7380;
+      --linha: #dfe3e8;
+      --zap: #198e4b;
+      --raio: 12px;
+      --largura: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--branco);
+      color: var(--texto);
+      font: 16px/1.6 Barlow, system-ui, sans-serif;
+    }
+
+    body.sem-scroll { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; }
+
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 3px solid var(--sinal);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(var(--largura), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .secao { padding: 84px 0; }
+    .fundo-cinza { background: var(--fundo); }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--asfalto);
+      font-family: "Barlow Condensed", Impact, sans-serif;
+      line-height: .98;
+    }
+
+    h1 { font-size: clamp(3.2rem, 7vw, 6.2rem); }
+    h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    h3 { font-size: 1.65rem; }
+    p { margin: 0; }
+
+    .sobretitulo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--mudo);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .sobretitulo::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sinal);
+      content: "";
+    }
+
+    .botao {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    .botao:hover { transform: translateY(-2px); }
+
+    .botao-laranja {
+      background: var(--sinal);
+      color: #fff;
+    }
+
+    .botao-laranja:hover { background: var(--sinal-escuro); }
+
+    .botao-escuro {
+      background: var(--asfalto);
+      color: #fff;
+    }
+
+    .botao-contorno {
+      border-color: #c7cdd4;
+      background: transparent;
+      color: var(--asfalto);
+    }
+
+    .botao-contorno:hover {
+      border-color: var(--sinal);
+      color: var(--sinal-escuro);
+    }
+
+    /* Cabeçalho e navegação */
+    .cabecalho {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid #ffffff1a;
+      background: #171b21f2;
+      color: #fff;
+      backdrop-filter: blur(14px);
+    }
+
+    .barra {
+      display: flex;
+      min-height: 74px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .marca-loja {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font: 800 1.4rem "Barlow Condensed", sans-serif;
+      letter-spacing: .025em;
+      white-space: nowrap;
+    }
+
+    .marca-simbolo {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--sinal);
+      color: #fff;
+      font: 800 1.1rem "Barlow Condensed", sans-serif;
+      transform: skew(-6deg);
+    }
+
+    .marca-loja b { color: #ff783b; }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 21px;
+    }
+
+    .menu a {
+      color: #d0d5dc;
+      font-size: .84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .menu a:hover { color: #fff; }
+
+    .menu .menu-whatsapp {
+      padding: 9px 13px;
+      border-radius: 6px;
+      background: var(--zap);
+      color: #fff;
+    }
+
+    .menu-botao {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #ffffff55;
+      border-radius: 7px;
+      background: transparent;
+      color: #fff;
+      font-size: 1.3rem;
+    }
+
+    /* Hero com fotos navegáveis */
+    .hero {
+      overflow: hidden;
+      padding: 48px 0 0;
+      background:
+        radial-gradient(ellipse at 78% 45%, #ffffff14, transparent 38%),
+        linear-gradient(120deg, #171b21, #252d38);
+      color: #fff;
+    }
+
+    .hero-grade {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .hero-texto { padding: 26px 0 54px; }
+    .hero .sobretitulo { color: #d0d5dc; }
+
+    .hero h1 {
+      margin: 20px 0;
+      color: #fff;
+      letter-spacing: -.025em;
+    }
+
+    .hero h1 em {
+      color: #ff7130;
+      font-style: normal;
+    }
+
+    .hero-texto > p {
+      max-width: 45ch;
+      margin-bottom: 22px;
+      color: #c2c8d0;
+      font-size: 1.04rem;
+    }
+
+    .hero-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero .botao-contorno {
+      border-color: #ffffff70;
+      color: #fff;
+    }
+
+    .hero-visual { min-width: 0; }
+
+    .hero-foto {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1.28;
+      border-radius: 14px 14px 0 0;
+      background: #313945;
+      touch-action: pan-y;
+    }
+
+    .hero-foto img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity .18s;
+    }
+
+    .hero-foto img.trocando { opacity: .35; }
+
+    .hero-selo, .hero-indice {
+      position: absolute;
+      top: 15px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: #171b21c9;
+      color: #fff;
+      font-size: .76rem;
+    }
+
+    .hero-selo { left: 15px; background: var(--sinal); }
+    .hero-indice { right: 15px; }
+
+    .hero-foto-controles {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-foto-controles button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #ffffff88;
+      border-radius: 50%;
+      background: #171b21c9;
+      color: #fff;
+      font-size: 1.15rem;
+    }
+
+    .hero-foto-controles button:hover {
+      border-color: var(--sinal);
+      background: var(--sinal);
+    }
+
+    .hero-legenda {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 19px;
+      background: #20262e;
+    }
+
+    .hero-legenda strong { display: block; color: #fff; }
+    .hero-legenda small { display: block; color: #b5bdc7; }
+
+    .hero-preco {
+      color: #ff783b;
+      font: 700 1.8rem "Barlow Condensed", sans-serif;
+      white-space: nowrap;
+    }
+
+    .faixa {
+      padding: 11px 0;
+      background: var(--sinal);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* Títulos e carrossel */
+    .cabecalho-secao {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .cabecalho-secao p {
+      max-width: 46ch;
+      margin-top: 9px;
+      color: var(--mudo);
+    }
+
+    .carrossel-controles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 13px;
+      color: var(--mudo);
+      font-size: .85rem;
+    }
+
+    .carrossel-controles > div { display: flex; gap: 7px; }
+
+    .carrossel-controles button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--linha);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--asfalto);
+    }
+
+    .carrossel-controles button:hover:not(:disabled) {
+      border-color: var(--sinal);
+      color: var(--sinal);
+    }
+
+    .carrossel-controles button:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+
+    .carrossel {
+      display: flex;
+      gap: 17px;
+      overflow-x: auto;
+      padding: 2px 2px 15px;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+
+    .card-carro {
+      position: relative;
+      flex: 0 0 min(330px, 84vw);
+      overflow: hidden;
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      background: #fff;
+      scroll-snap-align: start;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card-carro:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px #171b2116;
+    }
+
+    .card-foto {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #e8ebef;
+    }
+
+    .card-foto img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s;
+    }
+
+    .card-carro:hover .card-foto img { transform: scale(1.035); }
+
+    .card-selo {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      background: var(--sinal);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-corpo { padding: 16px; }
+
+    .card-marca {
+      color: var(--mudo);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .card-corpo h3 {
+      margin: 5px 0 8px;
+      font-size: 1.6rem;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 11px;
+      color: var(--mudo);
+      font-size: .84rem;
+    }
+
+    .card-rodape {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--linha);
+    }
+
+    .card-preco {
+      color: var(--asfalto);
+      font: 700 1.6rem "Barlow Condensed", sans-serif;
+    }
+
+    .card-link {
+      color: var(--sinal-escuro);
+      font-size: .83rem;
+      font-weight: 700;
+    }
+
+    /* Busca e estoque */
+    .filtros {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, 1fr) auto;
+      gap: 9px;
+      margin: 18px 0;
+      padding: 16px;
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      background: #fff;
+    }
+
+    .filtros input, .filtros select {
+      min-width: 0;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--linha);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--texto);
+    }
+
+    .grade-estoque {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card-acoes {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .icone-botao {
+      width: 37px;
+      height: 37px;
+      border: 1px solid var(--linha);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--asfalto);
+      font-size: 1rem;
+    }
+
+    .icone-botao[aria-pressed="true"] {
+      border-color: #f4b6b9;
+      background: #fff0f1;
+      color: #bd2537;
+    }
+
+    .comparar-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--mudo);
+      font-size: .75rem;
+    }
+
+    .sem-resultados {
+      grid-column: 1 / -1;
+      padding: 23px;
+      border: 1px dashed #cbd1d8;
+      border-radius: var(--raio);
+      color: var(--mudo);
+    }
+
+    .ferramentas-estoque {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .link-ferramenta {
+      border: 0;
+      background: none;
+      color: var(--sinal-escuro);
+      font-size: .85rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Seções informativas */
+    .beneficios {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .beneficio {
+      padding: 21px;
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      background: #fff;
+    }
+
+    .beneficio h3 { margin-bottom: 7px; }
+    .beneficio p { color: var(--mudo); font-size: .92rem; }
+
+    .duas-colunas {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: start;
+      gap: 32px;
+    }
+
+    .texto-apoio { margin-top: 12px; color: var(--mudo); }
+
+    .passos { display: grid; gap: 12px; margin: 22px 0; }
+
+    .passo {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      color: var(--mudo);
+      font-size: .92rem;
+    }
+
+    .passo b {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0e9;
+      color: var(--sinal-escuro);
+    }
+
+    .formulario {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 22px;
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      background: #fff;
+    }
+
+    .campo { display: grid; gap: 5px; }
+    .campo.largo { grid-column: 1 / -1; }
+
+    .campo label {
+      font-size: .84rem;
+      font-weight: 600;
+    }
+
+    .campo input, .campo textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbd1d8;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--texto);
+    }
+
+    .campo textarea { min-height: 86px; resize: vertical; }
+
+    .formulario .botao, .form-nota, .form-erro {
+      grid-column: 1 / -1;
+    }
+
+    .form-nota, .form-erro {
+      color: var(--mudo);
+      font-size: .8rem;
+    }
+
+    .form-erro { color: #a33120; }
+
+    .faq details {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .faq summary {
+      color: var(--asfalto);
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .faq details p { margin-top: 8px; color: var(--mudo); }
+
+    /* Página de detalhes do veículo */
+    .detalhe { padding: 38px 0 70px; }
+    .voltar { display: inline-block; margin-bottom: 18px; color: var(--sinal-escuro); font-weight: 700; }
+
+    .detalhe-grade {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .75fr);
+      gap: 26px;
+      margin-top: 18px;
+    }
+
+    .foto-principal {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--raio);
+      background: #e8ebef;
+      object-fit: cover;
+      transition: opacity .18s;
+    }
+
+    .miniaturas {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 11px 0;
+    }
+
+    .miniatura {
+      flex: 0 0 75px;
+      height: 57px;
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      background: #e8ebef;
+    }
+
+    .miniatura.ativa { border-color: var(--sinal); }
+    .miniatura img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detalhe-info {
+      align-self: start;
+      padding: 23px;
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      background: #fff;
+    }
+
+    .detalhe-info h1 { margin: 8px 0 13px; font-size: 2.6rem; }
+    .detalhe-info .card-preco { display: block; margin: 21px 0; font-size: 2.25rem; }
+
+    /* Comparador e visualização ampliada */
+    dialog {
+      width: min(760px, calc(100% - 24px));
+      max-height: 86vh;
+      overflow: auto;
+      padding: 22px;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 25px 80px #0004;
+    }
+
+    dialog::backdrop { background: #10151dcc; }
+
+    .dialogo-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .dialogo-cabecalho h2 { font-size: 2rem; }
+    .dialogo-fechar { width: 38px; height: 38px; border: 1px solid var(--linha); border-radius: 50%; background: #fff; }
+
+    .tabela-comparacao {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+
+    .tabela-comparacao th, .tabela-comparacao td {
+      padding: 11px;
+      border-bottom: 1px solid var(--linha);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tabela-comparacao th:first-child { color: var(--mudo); }
+
+    .barra-comparacao {
+      position: fixed;
+      z-index: 14;
+      right: 14px;
+      bottom: 82px;
+      left: 14px;
+      display: flex;
+      width: min(640px, calc(100% - 28px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-inline: auto;
+      padding: 12px 14px;
+      border: 1px solid var(--linha);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 28px #0002;
+    }
+
+    .barra-comparacao span { font-size: .85rem; }
+
+    .toast {
+      position: fixed;
+      z-index: 40;
+      bottom: 25px;
+      left: 50%;
+      padding: 11px 15px;
+      border-radius: 7px;
+      background: var(--asfalto);
+      color: #fff;
+      font-size: .86rem;
+      transform: translateX(-50%);
+    }
+
+    .rodape {
+      padding: 29px 0;
+      background: var(--asfalto);
+      color: #c4cad1;
+      font-size: .88rem;
+    }
+
+    .rodape-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .rodape a { color: #fff; }
+
+    .whatsapp-flutuante {
+      position: fixed;
+      z-index: 15;
+      right: 18px;
+      bottom: 17px;
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--zap);
+      color: #fff;
+      box-shadow: 0 7px 22px #0003;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .menu-botao { display: block; }
+
+      .menu {
+        position: absolute;
+        top: 74px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        padding: 14px 20px 20px;
+        background: var(--asfalto);
+      }
+
+      .menu.aberto { display: grid; gap: 13px; }
+      .hero-grade, .duas-colunas, .detalhe-grade { grid-template-columns: 1fr; }
+      .hero-texto { padding: 24px 0 12px; }
+      .hero-visual { padding-bottom: 0; }
+      .filtros { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grade-estoque { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .menu .menu-whatsapp { display: inline-block; width: fit-content; }
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--largura), calc(100% - 28px)); }
+      .secao { padding: 60px 0; }
+      .cabecalho-secao { align-items: start; flex-direction: column; }
+      .hero { padding-top: 24px; }
+      .hero-legenda { align-items: start; flex-direction: column; }
+      .filtros, .grade-estoque, .beneficios, .formulario { grid-template-columns: 1fr; }
+      .campo.largo, .formulario .botao, .form-nota, .form-erro { grid-column: auto; }
+      .rodape-linha { align-items: start; flex-direction: column; }
+      .carrossel-controles { font-size: .78rem; }
+      .barra-comparacao { bottom: 77px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="cabecalho">
+  <div class="wrap barra">
+    <a class="marca-loja" href="#inicio" aria-label="Porto Alegre Veículos, início">
+      <span class="marca-simbolo">PV</span>
+      <span>PORTO ALEGRE <b>VEÍCULOS</b></span>
+    </a>
+
+    <button class="menu-botao" id="menuBotao" type="button"
+      aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">☰</button>
+
+    <nav class="menu" id="menuPrincipal" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#estoque">Estoque</a>
+      <a href="#financiamento">Financiamento</a>
+      <a href="#venda">Venda seu carro</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">FAQ</a>
+      <a class="menu-whatsapp" href="https://wa.me/5546999294954" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div id="homeView">
+    <section class="hero">
+      <div class="wrap hero-grade">
+        <div class="hero-texto">
+          <div class="sobretitulo">PORTO ALEGRE VEÍCULOS · SEMINOVOS</div>
+          <h1>Seu próximo<br>caminho começa<br><em>aqui.</em></h1>
+          <p>Explore os veículos disponíveis, veja as fotos e converse com a equipe sobre o carro que combina com seus planos.</p>
+          <div class="hero-acoes">
+            <a class="botao botao-laranja" href="#novidades">Ver recém-chegados ↘</a>
+            <a class="botao botao-contorno" href="#estoque">Explorar estoque</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-foto" id="heroFoto">
+            <img id="heroImagem" src="" alt="">
+            <span class="hero-selo" id="heroSelo">Recém-chegado</span>
+            <span class="hero-indice" id="heroIndice">01 / 10</span>
+            <div class="hero-foto-controles">
+              <button type="button" id="heroAnterior" aria-label="Foto anterior">←</button>
+              <button type="button" id="heroProximo" aria-label="Próxima foto">→</button>
+            </div>
+          </div>
+          <div class="hero-legenda">
+            <div>
+              <strong id="heroNome">Fiat Toro Freedom</strong>
+              <small id="heroResumo">2022 · 115.000 km · Diesel · Automático</small>
+            </div>
+            <span class="hero-preco" id="heroPreco">R$ 109.900</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="faixa">Escolha com calma · Conheça cada detalhe · Fale com a equipe</div>
+
+    <section class="secao" id="novidades">
+      <div class="wrap">
+        <div class="cabecalho-secao">
+          <div>
+            <div class="sobretitulo">GARAGEM · RECÉM-CHEGADOS</div>
+            <h2>Últimos que chegaram</h2>
+          </div>
+          <p>Uma foto de cada novidade. Selecione o veículo para abrir as fotos, comparar ou falar com a loja.</p>
+        </div>
+
+        <div class="carrossel-controles">
+          <span id="recentesContagem">Recém-chegados</span>
+          <div>
+            <button type="button" id="carrosselAnterior" aria-label="Veículos anteriores">←</button>
+            <button type="button" id="carrosselProximo" aria-label="Próximos veículos">→</button>
+          </div>
+        </div>
+
+        <div class="carrossel" id="carrosselRecentes" aria-label="Veículos recém-chegados"></div>
+        <p class="sem-resultados" id="semRecentes" hidden>Nenhum veículo recém-chegado no momento.</p>
+      </div>
+    </section>
+
+    <section class="secao fundo-cinza" id="estoque">
+      <div class="wrap">
+        <div class="cabecalho-secao">
+          <div>
+            <div class="sobretitulo">ESTOQUE DISPONÍVEL</div>
+            <h2>Encontre seu próximo carro</h2>
+          </div>
+          <p id="estoqueContagem"></p>
+        </div>
+
+        <form class="filtros" id="formFiltros">
+          <input id="buscarCarro" type="search" placeholder="Buscar marca ou modelo" aria-label="Buscar veículo">
+          <select id="filtroMarca" aria-label="Filtrar por marca"><option value="">Todas as marcas</option></select>
+          <select id="filtroCombustivel" aria-label="Filtrar por combustível"><option value="">Todos os combustíveis</option></select>
+          <select id="filtroCambio" aria-label="Filtrar por câmbio"><option value="">Todos os câmbios</option></select>
+          <select id="filtroPreco" aria-label="Filtrar por preço máximo">
+            <option value="">Qualquer preço</option>
+            <option value="60000">Até R$ 60 mil</option>
+            <option value="100000">Até R$ 100 mil</option>
+            <option value="150000">Até R$ 150 mil</option>
+            <option value="200000">Até R$ 200 mil</option>
+          </select>
+          <button class="botao botao-laranja" type="submit">Filtrar</button>
+        </form>
+
+        <div class="ferramentas-estoque">
+          <button class="link-ferramenta" id="copiarBusca" type="button">Copiar link desta busca</button>
+          <button class="link-ferramenta" id="mostrarFavoritos" type="button" aria-pressed="false">♡ Mostrar favoritos</button>
+        </div>
+
+        <div class="grade-estoque" id="gradeEstoque"></div>
+      </div>
+    </section>
+
+    <section class="secao" id="financiamento">
+      <div class="wrap duas-colunas">
+        <div>
+          <div class="sobretitulo">FINANCIAMENTO</div>
+          <h2>Converse sobre as condições</h2>
+          <p class="texto-apoio">A equipe pode explicar as opções disponíveis para o veículo escolhido. As condições dependem da análise da instituição financeira.</p>
+          <a class="botao botao-laranja" id="linkFinanciamento" href="https://wa.me/5546999294954" target="_blank" rel="noopener noreferrer">Falar com a loja ↗</a>
+        </div>
+        <div class="beneficios">
+          <article class="beneficio"><h3>Entrada</h3><p>Converse com a equipe sobre as opções para o seu momento.</p></article>
+          <article class="beneficio"><h3>Prazo</h3><p>Consulte as condições disponíveis para o veículo escolhido.</p></article>
+          <article class="beneficio"><h3>Troca</h3><p>Seu carro pode ser avaliado como parte da negociação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao fundo-cinza" id="venda">
+      <div class="wrap duas-colunas">
+        <div>
+          <div class="sobretitulo">AVALIAÇÃO SEM COMPROMISSO</div>
+          <h2>Quer vender seu carro? A gente compra.</h2>
+          <p class="texto-apoio">Preencha os dados principais. O WhatsApp abrirá com as informações para você revisar e enviar à equipe.</p>
+          <div class="passos">
+            <div class="passo"><b>1</b><span><strong>Conte do carro</strong><br>Preencha os dados principais.</span></div>
+            <div class="passo"><b>2</b><span><strong>Receba a proposta</strong><br>Sem compromisso.</span></div>
+            <div class="passo"><b>3</b><span><strong>Decida com calma</strong><br>Pagamento ou avaliação para troca.</span></div>
+          </div>
+          <a class="botao botao-contorno" href="https://wa.me/5546999294954?text=Ol%C3%A1!%20Quero%20avaliar%20meu%20carro.%20Vou%20enviar%20algumas%20fotos." target="_blank" rel="noopener noreferrer">Enviar fotos pelo WhatsApp ↗</a>
+        </div>
+
+        <form class="formulario" id="formularioVenda">
+          <div class="campo"><label for="marcaUsado">Marca</label><input id="marcaUsado" name="marca" placeholder="Ex.: Fiat" required></div>
+          <div class="campo"><label for="modeloUsado">Modelo</label><input id="modeloUsado" name="modelo" placeholder="Ex.: Argo" required></div>
+          <div class="campo"><label for="anoUsado">Ano</label><input id="anoUsado" name="ano" type="number" min="1950" max="2035" placeholder="Ex.: 2021" required></div>
+          <div class="campo"><label for="kmUsado">Quilometragem</label><input id="kmUsado" name="km" type="number" min="0" placeholder="Ex.: 48.000" required></div>
+          <div class="campo"><label for="nomeVendedor">Seu nome</label><input id="nomeVendedor" name="nome" autocomplete="name" required></div>
+          <div class="campo"><label for="telefoneVendedor">Telefone</label><input id="telefoneVendedor" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+          <div class="campo largo"><label for="observacoes">Observações <span>(opcional)</span></label><textarea id="observacoes" name="observacoes" placeholder="Conte mais sobre o carro, se quiser."></textarea></div>
+          <p class="form-nota">Sem compromisso. Você revisa a mensagem antes de enviá-la à loja.</p>
+          <button class="botao botao-laranja" type="submit">Pedir avaliação ↗</button>
+          <p class="form-erro" id="erroFormulario" hidden>Não foi possível abrir o WhatsApp. Tente novamente.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao" id="sobre">
+      <div class="wrap">
+        <div class="cabecalho-secao">
+          <div><div class="sobretitulo">PORTO ALEGRE VEÍCULOS</div><h2>Uma escolha bem acompanhada</h2></div>
+          <p>Consulte o estoque, tire suas dúvidas e fale diretamente com a equipe.</p>
+        </div>
+        <div class="beneficios">
+          <article class="beneficio"><h3>Veja o veículo</h3><p>Consulte as fotos e informações disponíveis no anúncio.</p></article>
+          <article class="beneficio"><h3>Tire suas dúvidas</h3><p>Converse com a loja sobre o carro e as condições.</p></article>
+          <article class="beneficio"><h3>Avalie seu usado</h3><p>Conte os dados do seu veículo e peça uma avaliação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao fundo-cinza faq" id="faq">
+      <div class="wrap">
+        <div class="sobretitulo">FAQ · DÚVIDAS FREQUENTES</div>
+        <h2>Antes de pegar a estrada</h2>
+        <details><summary>Posso usar meu carro na troca?</summary><p>Informe os dados no formulário de avaliação. A equipe conversa com você sobre os próximos passos.</p></details>
+        <details><summary>Como vejo todas as fotos de um carro?</summary><p>Selecione o veículo no carrossel ou no estoque para abrir a página com a galeria completa.</p></details>
+        <details><summary>Como consulto as condições de financiamento?</summary><p>Fale com a loja para receber as condições disponíveis para o veículo escolhido. A aprovação depende da instituição financeira.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="detalhe" id="paginaVeiculo" hidden>
+    <div class="wrap">
+      <a class="voltar" href="./#estoque">← Voltar ao estoque</a>
+      <div id="conteudoVeiculo"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-linha">
+    <span>© 2026 Porto Alegre Veículos</span>
+    <span>Disponibilidade e condições sujeitas a confirmação com a loja.</span>
+    <a href="https://wa.me/5546999294954" target="_blank" rel="noopener noreferrer">(46) 99929-4954</a>
+  </div>
+</footer>
+
+<a class="whatsapp-flutuante" href="https://wa.me/5546999294954" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Porto Alegre Veículos pelo WhatsApp">↗</a>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="dialogoComparacao">
+  <div class="dialogo-cabecalho">
+    <h2>Compare os veículos</h2>
+    <button class="dialogo-fechar" id="fecharComparacao" type="button" aria-label="Fechar">×</button>
+  </div>
+  <div id="tabelaComparacao"></div>
+</dialog>
+
+<div class="barra-comparacao" id="barraComparacao" hidden>
+  <span id="comparacaoContagem">0 de 2 veículos</span>
+  <button class="botao botao-escuro" id="abrirComparacao" type="button" disabled>Comparar</button>
+</div>
+
+<script>
+  const ZAP = "5546999294954";
+  const CHAVE_FAVORITOS = "porto-favoritos-v1";
+
+  // Cadastre os carros reais aqui. recenta:true inclui no carrossel.
+  const VEICULOS = [
+    {
+      slug: "fiat-toro-freedom-2022",
+      marca: "Fiat",
+      nome: "Toro Freedom 2.0 4×4 Diesel",
+      ano: "2022 / 2022",
+      km: 115000,
+      combustivel: "Diesel",
+      cambio: "Automático",
+      preco: 109900,
+      recente: true,
+      chegada: "2026-12-08",
+      fotos: [
+        "https://cdn.veiculoz.com.br/images/5d96e378da194a48_xl.webp",
+        "https://cdn.veiculoz.com.br/images/31ccaa0dae6ffce1_lg.webp",
+        "https://cdn.veiculoz.com.br/images/b69261f056e35021_lg.webp",
+        "https://cdn.veiculoz.com.br/images/8fc5b9d08d096bdb_lg.webp",
+        "https://cdn.veiculoz.com.br/images/361f79e5d7e79200_lg.webp",
+        "https://cdn.veiculoz.com.br/images/f00629b9bf679228_lg.webp",
+        "https://cdn.veiculoz.com.br/images/aa930f6cae50d33b_lg.webp",
+        "https://cdn.veiculoz.com.br/images/0fc1cfdd16e4e4b6_lg.webp",
+        "https://cdn.veiculoz.com.br/images/51fe6e6365a1da62_lg.webp",
+        "https://cdn.veiculoz.com.br/images/7796b328e8230566_lg.webp"
+      ],
+      paginaOriginal: "https://porto-alegre-veiculos.veiculoz.com.br/veiculo/fiat-toro-freedom-20-16v-4x4-tb-diesel-automatico-2022-2d2i65"
+    }
+  ];
+
+  const $ = seletor => document.querySelector(seletor);
+  const dinheiro = valor => Number(valor).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0
+  });
+
+  const escapar = valor => String(valor).replace(/[&<>"']/g, letra => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[letra]));
+
+  const urlVeiculo = carro => `?carro=${encodeURIComponent(carro.slug)}`;
+  const urlWhatsApp = mensagem => `https://wa.me/${ZAP}?text=${encodeURIComponent(mensagem)}`;
+
+  function exibirToast(mensagem) {
+    const toast = $("#toast");
+    toast.textContent = mensagem;
+    toast.hidden = false;
+    window.clearTimeout(exibirToast.timer);
+    exibirToast.timer = window.setTimeout(() => { toast.hidden = true; }, 2600);
+  }
+
+  function favoritosLer() {
+    try { return JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) || "[]"); }
+    catch { return []; }
+  }
+
+  let favoritos = new Set(favoritosLer());
+  let comparar = [];
+
+  function cardHTML(carro) {
+    const href = urlVeiculo(carro);
+    const salvo = favoritos.has(carro.slug);
+    const escolhido = comparar.includes(carro.slug);
+    const resumo = `${carro.ano} · ${carro.km.toLocaleString("pt-BR")} km · ${carro.combustivel} · ${carro.cambio}`;
+
+    return `
+      <article class="card-carro">
+        <a class="card-foto" href="${href}" aria-label="Ver detalhes do ${escapar(carro.nome)}">
+          <img src="${escapar(carro.fotos[0])}" alt="${escapar(carro.marca)} ${escapar(carro.nome)}" loading="lazy">
+          ${carro.recente ? '<span class="card-selo">Recém-chegado</span>' : ""}
+        </a>
+        <div class="card-corpo">
+          <div class="card-marca">${escapar(carro.marca)} · ${escapar(carro.ano)}</div>
+          <h3><a href="${href}">${escapar(carro.nome)}</a></h3>
+          <div class="card-specs">${escapar(resumo)}</div>
+          <div class="card-rodape">
+            <strong class="card-preco">${dinheiro(carro.preco)}</strong>
+            <div class="card-acoes">
+              <button class="icone-botao favorito-botao" type="button"
+                data-favorito="${escapar(carro.slug)}" aria-pressed="${salvo}"
+                aria-label="${salvo ? "Remover dos" : "Adicionar aos"} favoritos">${salvo ? "♥" : "♡"}</button>
+              <a class="card-link" href="${href}">Ver fotos ↗</a>
+            </div>
+          </div>
+          <label class="comparar-check">
+            <input type="checkbox" data-comparar="${escapar(carro.slug)}" ${escolhido ? "checked" : ""}>
+            Comparar
+          </label>
+          <a class="card-link" href="${urlWhatsApp(`Olá! Tenho interesse no ${carro.marca} ${carro.nome}.`)}"
+             target="_blank" rel="noopener noreferrer">Perguntar pelo WhatsApp ↗</a>
+        </div>
+      </article>
+    `;
+  }
+
+  function ligarAcoesCards(area) {
+    area.querySelectorAll("[data-favorito]").forEach(botao => {
+      botao.addEventListener("click", () => {
+        const slug = botao.dataset.favorito;
+        favoritos.has(slug) ? favoritos.delete(slug) : favoritos.add(slug);
+        localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify([...favoritos]));
+        renderEstoque();
+        exibirToast(favoritos.has(slug) ? "Adicionado aos favoritos" : "Removido dos favoritos");
+      });
+    });
+
+    area.querySelectorAll("[data-comparar]").forEach(caixa => {
+      caixa.addEventListener("change", () => {
+        const slug = caixa.dataset.comparar;
+
+        if (caixa.checked && comparar.length >= 2) {
+          caixa.checked = false;
+          exibirToast("Compare até dois veículos por vez");
+          return;
+        }
+
+        comparar = caixa.checked
+          ? [...comparar, slug]
+          : comparar.filter(item => item !== slug);
+
+        atualizarBarraComparacao();
+        renderEstoque();
+      });
+    });
+  }
+
+  function montarCardCarrossel(carro) {
+    const href = urlVeiculo(carro);
+    return `
+      <article class="card-carro">
+        <a class="card-foto" href="${href}" aria-label="Abrir ${escapar(carro.nome)} e ver todas as fotos">
+          <img src="${escapar(carro.fotos[0])}" alt="${escapar(carro.marca)} ${escapar(carro.nome)}" loading="lazy">
+          <span class="card-selo">Recém-chegado</span>
+        </a>
+        <div class="card-corpo">
+          <div class="card-marca">${escapar(carro.marca)} · ${escapar(carro.ano)}</div>
+          <h3><a href="${href}">${escapar(carro.nome)}</a></h3>
+          <div class="card-specs">${carro.km.toLocaleString("pt-BR")} km · ${escapar(carro.cambio)}</div>
+          <div class="card-rodape">
+            <strong class="card-preco">${dinheiro(carro.preco)}</strong>
+            <a class="card-link" href="${href}">Ver todas as fotos ↗</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function montarCarrosselRecentes() {
+    const recentes = VEICULOS
+      .filter(carro => carro.recente)
+      .sort((a, b) => new Date(b.chegada) - new Date(a.chegada))
+      .slice(0, 5);
+
+    const area = $("#carrosselRecentes");
+    area.innerHTML = recentes.map(montarCardCarrossel).join("");
+    $("#semRecentes").hidden = recentes.length > 0;
+    $("#recentesContagem").textContent = `${recentes.length} de até 5 recém-chegados`;
+
+    const anterior = $("#carrosselAnterior");
+    const proximo = $("#carrosselProximo");
+
+    function atualizarControles() {
+      const maximo = area.scrollWidth - area.clientWidth;
+      anterior.disabled = area.scrollLeft <= 2;
+      proximo.disabled = maximo <= 2 || area.scrollLeft >= maximo - 2;
+    }
+
+    anterior.addEventListener("click", () => area.scrollBy({ left: -350, behavior: "smooth" }));
+    proximo.addEventListener("click", () => area.scrollBy({ left: 350, behavior: "smooth" }));
+    area.addEventListener("scroll", atualizarControles, { passive: true });
+    window.addEventListener("resize", atualizarControles);
+    atualizarControles();
+  }
+
+  function lerFiltrosURL() {
+    const params = new URLSearchParams(location.search);
+    $("#buscarCarro").value = params.get("q") || "";
+    $("#filtroMarca").value = params.get("marca") || "";
+    $("#filtroCombustivel").value = params.get("combustivel") || "";
+    $("#filtroCambio").value = params.get("cambio") || "";
+    $("#filtroPreco").value = params.get("precoMax") || "";
+  }
+
+  function atualizarURLFiltros() {
+    const params = new URLSearchParams();
+    const valores = {
+      q: $("#buscarCarro").value.trim(),
+      marca: $("#filtroMarca").value,
+      combustivel: $("#filtroCombustivel").value,
+      cambio: $("#filtroCambio").value,
+      precoMax: $("#filtroPreco").value
+    };
+
+    Object.entries(valores).forEach(([chave, valor]) => {
+      if (valor) params.set(chave, valor);
+    });
+
+    const query = params.toString();
+    history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}#estoque`);
+  }
+
+  function popularFiltros() {
+    const marcas = [...new Set(VEICULOS.map(carro => carro.marca))].sort();
+    const combustiveis = [...new Set(VEICULOS.map(carro => carro.combustivel))].sort();
+    const cambios = [...new Set(VEICULOS.map(carro => carro.cambio))].sort();
+
+    marcas.forEach(item => $("#filtroMarca").insertAdjacentHTML("beforeend", `<option>${escapar(item)}</option>`));
+    combustiveis.forEach(item => $("#filtroCombustivel").insertAdjacentHTML("beforeend", `<option>${escapar(item)}</option>`));
+    cambios.forEach(item => $("#filtroCambio").insertAdjacentHTML("beforeend", `<option>${escapar(item)}</option>`));
+  }
+
+  function renderEstoque() {
+    const busca = $("#buscarCarro").value.trim().toLocaleLowerCase("pt-BR");
+    const marca = $("#filtroMarca").value;
+    const combustivel = $("#filtroCombustivel").value;
+    const cambio = $("#filtroCambio").value;
+    const precoMax = Number($("#filtroPreco").value) || Infinity;
+    const soFavoritos = $("#mostrarFavoritos").getAttribute("aria-pressed") === "true";
+
+    const filtrados = VEICULOS.filter(carro => {
+      const texto = `${carro.marca} ${carro.nome}`.toLocaleLowerCase("pt-BR");
+      return (!busca || texto.includes(busca))
+        && (!marca || carro.marca === marca)
+        && (!combustivel || carro.combustivel === combustivel)
+        && (!cambio || carro.cambio === cambio)
+        && carro.preco <= precoMax
+        && (!soFavoritos || favoritos.has(carro.slug));
+    });
+
+    $("#estoqueContagem").textContent =
+      `${filtrados.length} veículo${filtrados.length === 1 ? "" : "s"} encontrado${filtrados.length === 1 ? "" : "s"}`;
+
+    $("#gradeEstoque").innerHTML = filtrados.length
+      ? filtrados.map(cardHTML).join("")
+      : '<p class="sem-resultados">Nenhum veículo corresponde aos filtros.</p>';
+
+    ligarAcoesCards($("#gradeEstoque"));
+  }
+
+  function atualizarBarraComparacao() {
+    const barra = $("#barraComparacao");
+    const botao = $("#abrirComparacao");
+
+    barra.hidden = comparar.length === 0;
+    $("#comparacaoContagem").textContent = `${comparar.length} de 2 veículos selecionados`;
+    botao.disabled = comparar.length !== 2;
+  }
+
+  function abrirComparacao() {
+    const selecionados = comparar.map(slug => VEICULOS.find(carro => carro.slug === slug)).filter(Boolean);
+    if (selecionados.length !== 2) return;
+
+    const linhas = [
+      ["Veículo", carro => `${carro.marca} ${carro.nome}`],
+      ["Preço", carro => dinheiro(carro.preco)],
+      ["Ano", carro => carro.ano],
+      ["Quilometragem", carro => `${carro.km.toLocaleString("pt-BR")} km`],
+      ["Combustível", carro => carro.combustivel],
+      ["Câmbio", carro => carro.cambio]
+    ];
+
+    $("#tabelaComparacao").innerHTML = `
+      <table class="tabela-comparacao">
+        <thead><tr><th>Detalhe</th>${selecionados.map(carro => `<th>${escapar(carro.marca)} ${escapar(carro.nome)}</th>`).join("")}</tr></thead>
+        <tbody>${linhas.map(([rotulo, obter]) => `
+          <tr><th>${rotulo}</th>${selecionados.map(carro => `<td>${escapar(obter(carro))}</td>`).join("")}</tr>
+        `).join("")}</tbody>
+      </table>
+    `;
+
+    $("#dialogoComparacao").showModal();
+  }
+
+  function abrirDetalhe(carro) {
+    $("#homeView").hidden = true;
+    $("#paginaVeiculo").hidden = false;
+    document.title = `${carro.marca} ${carro.nome} | Porto Alegre Veículos`;
+
+    // Na página do veículo, os links do menu voltam para as seções da página inicial.
+    $("#menuPrincipal").querySelectorAll('a[href^="#"]').forEach(link => {
+      link.href = `./${link.getAttribute("href")}`;
+    });
+
+    $("#conteudoVeiculo").innerHTML = `
+      <div class="sobretitulo">${escapar(carro.marca)} · ${escapar(carro.ano)}</div>
+      <div class="detalhe-grade">
+        <div>
+          <img class="foto-principal" id="fotoPrincipal" src="${escapar(carro.fotos[0])}"
+            alt="${escapar(carro.marca)} ${escapar(carro.nome)}">
+          <div class="miniaturas" id="miniaturas" aria-label="Fotos do veículo">
+            ${carro.fotos.map((foto, indice) => `
+              <button class="miniatura ${indice === 0 ? "ativa" : ""}" type="button"
+                data-indice="${indice}" aria-label="Ver foto ${indice + 1} de ${carro.fotos.length}">
+                <img src="${escapar(foto)}" alt="" loading="lazy">
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
+        <aside class="detalhe-info">
+          <h1>${escapar(carro.nome)}</h1>
+          <p class="texto-apoio">${escapar(carro.ano)} · ${carro.km.toLocaleString("pt-BR")} km · ${escapar(carro.combustivel)} · ${escapar(carro.cambio)}</p>
+          <strong class="card-preco">${dinheiro(carro.preco)}</strong>
+          <a class="botao botao-laranja" target="_blank" rel="noopener noreferrer"
+            href="${urlWhatsApp(`Olá! Tenho interesse no ${carro.marca} ${carro.nome}.`)}">
+            Falar sobre este veículo ↗
+          </a>
+          <p class="texto-apoio">Consulte disponibilidade e condições diretamente com a loja.</p>
+          <a class="link-ferramenta" href="${escapar(carro.paginaOriginal)}" target="_blank" rel="noopener noreferrer">Ver anúncio original ↗</a>
+        </aside>
+      </div>
+    `;
+
+    const principal = $("#fotoPrincipal");
+    let indiceAtual = 0;
+
+    function selecionarFoto(indice) {
+      indiceAtual = (indice + carro.fotos.length) % carro.fotos.length;
+      principal.src = carro.fotos[indiceAtual];
+      $("#miniaturas").querySelectorAll(".miniatura").forEach((botao, posicao) => {
+        botao.classList.toggle("ativa", posicao === indiceAtual);
+      });
+    }
+
+    $("#miniaturas").querySelectorAll(".miniatura").forEach(botao => {
+      botao.addEventListener("click", () => selecionarFoto(Number(botao.dataset.indice)));
+    });
+
+    principal.tabIndex = 0;
+    principal.setAttribute("role", "button");
+    principal.setAttribute("aria-label", "Foto do veículo. Use as setas para navegar pelas imagens.");
+
+    principal.addEventListener("keydown", evento => {
+      if (evento.key === "ArrowRight") selecionarFoto(indiceAtual + 1);
+      if (evento.key === "ArrowLeft") selecionarFoto(indiceAtual - 1);
+    });
+
+    let xInicial = null;
+    principal.addEventListener("pointerdown", evento => { xInicial = evento.clientX; });
+    principal.addEventListener("pointerup", evento => {
+      if (xInicial === null) return;
+      const deslocamento = evento.clientX - xInicial;
+      if (Math.abs(deslocamento) > 40) selecionarFoto(indiceAtual + (deslocamento < 0 ? 1 : -1));
+      xInicial = null;
+    });
+  }
+
+  function configurarHero() {
+    const carro = [...VEICULOS]
+      .filter(item => item.recente)
+      .sort((a, b) => new Date(b.chegada) - new Date(a.chegada))[0] || VEICULOS[0];
+
+    if (!carro) {
+      $("#heroNome").textContent = "Conheça nosso estoque";
+      $("#heroResumo").textContent = "Converse com a loja para saber sobre os veículos disponíveis.";
+      $("#heroPreco").textContent = "";
+      $("#heroImagem").hidden = true;
+      $("#heroSelo").hidden = true;
+      return;
+    }
+
+    const imagem = $("#heroImagem");
+    let indice = 0;
+
+    function selecionarFoto(proximo) {
+      indice = (proximo + carro.fotos.length) % carro.fotos.length;
+      imagem.classList.add("trocando");
+      const preload = new Image();
+      preload.onload = () => {
+        imagem.src = carro.fotos[indice];
+        imagem.alt = `Foto ${indice + 1} de ${carro.fotos.length} do ${carro.marca} ${carro.nome}`;
+        $("#heroIndice").textContent = `${String(indice + 1).padStart(2, "0")} / ${String(carro.fotos.length).padStart(2, "0")}`;
+        imagem.classList.remove("trocando");
+      };
+      preload.onerror = () => imagem.classList.remove("trocando");
+      preload.src = carro.fotos[indice];
+    }
+
+    $("#heroNome").textContent = `${carro.marca} ${carro.nome}`;
+    $("#heroResumo").textContent = `${carro.ano} · ${carro.km.toLocaleString("pt-BR")} km · ${carro.combustivel} · ${carro.cambio}`;
+    $("#heroPreco").textContent = dinheiro(carro.preco);
+    $("#heroSelo").textContent = carro.recente ? "Recém-chegado" : "Em destaque";
+
+    $("#heroAnterior").addEventListener("click", () => selecionarFoto(indice - 1));
+    $("#heroProximo").addEventListener("click", () => selecionarFoto(indice + 1));
+
+    let xInicial = null;
+    $("#heroFoto").addEventListener("pointerdown", evento => { xInicial = evento.clientX; });
+    $("#heroFoto").addEventListener("pointerup", evento => {
+      if (xInicial === null) return;
+      const deslocamento = evento.clientX - xInicial;
+      if (Math.abs(deslocamento) > 40) selecionarFoto(indice + (deslocamento < 0 ? 1 : -1));
+      xInicial = null;
+    });
+
+    selecionarFoto(0);
+  }
+
+  function inicializarFormulario() {
+    $("#formularioVenda").addEventListener("submit", evento => {
+      evento.preventDefault();
+      const form = evento.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const dados = new FormData(form);
+      const mensagem = [
+        "Olá! Quero pedir uma avaliação sem compromisso do meu carro.",
+        "",
+        `Marca: ${dados.get("marca")}`,
+        `Modelo: ${dados.get("modelo")}`,
+        `Ano: ${dados.get("ano")}`,
+        `Quilometragem: ${dados.get("km")}`,
+        `Nome: ${dados.get("nome")}`,
+        `Telefone: ${dados.get("telefone")}`,
+        dados.get("observacoes") ? `Observações: ${dados.get("observacoes")}` : ""
+      ].filter(Boolean).join("\n");
+
+      const janela = window.open(urlWhatsApp(mensagem), "_blank");
+      if (janela) janela.opener = null;
+      else $("#erroFormulario").hidden = false;
+    });
+  }
+
+  function sincronizarFiltrosDaURL() {
+    const params = new URLSearchParams(location.search);
+    $("#buscarCarro").value = params.get("q") || "";
+    $("#filtroMarca").value = params.get("marca") || "";
+    $("#filtroCombustivel").value = params.get("combustivel") || "";
+    $("#filtroCambio").value = params.get("cambio") || "";
+    $("#filtroPreco").value = params.get("precoMax") || "";
+  }
+
+  function atualizarURLDosFiltros() {
+    const params = new URLSearchParams();
+    const filtros = {
+      q: $("#buscarCarro").value.trim(),
+      marca: $("#filtroMarca").value,
+      combustivel: $("#filtroCombustivel").value,
+      cambio: $("#filtroCambio").value,
+      precoMax: $("#filtroPreco").value
+    };
+
+    Object.entries(filtros).forEach(([chave, valor]) => {
+      if (valor) params.set(chave, valor);
+    });
+
+    const query = params.toString();
+    history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}#estoque`);
+  }
+
+  function popularFiltros() {
+    const adicionarOpcoes = (seletor, valores) => {
+      [...new Set(valores)].sort().forEach(valor => {
+        $(seletor).insertAdjacentHTML("beforeend", `<option value="${escapar(valor)}">${escapar(valor)}</option>`);
+      });
+    };
+
+    adicionarOpcoes("#filtroMarca", VEICULOS.map(carro => carro.marca));
+    adicionarOpcoes("#filtroCombustivel", VEICULOS.map(carro => carro.combustivel));
+    adicionarOpcoes("#filtroCambio", VEICULOS.map(carro => carro.cambio));
+  }
+
+  function renderEstoque() {
+    const busca = $("#buscarCarro").value.trim().toLocaleLowerCase("pt-BR");
+    const marca = $("#filtroMarca").value;
+    const combustivel = $("#filtroCombustivel").value;
+    const cambio = $("#filtroCambio").value;
+    const precoMax = Number($("#filtroPreco").value) || Infinity;
+    const soFavoritos = $("#mostrarFavoritos").getAttribute("aria-pressed") === "true";
+
+    const filtrados = VEICULOS.filter(carro => {
+      const texto = `${carro.marca} ${carro.nome}`.toLocaleLowerCase("pt-BR");
+      return (!busca || texto.includes(busca))
+        && (!marca || carro.marca === marca)
+        && (!combustivel || carro.combustivel === combustivel)
+        && (!cambio || carro.cambio === cambio)
+        && carro.preco <= precoMax
+        && (!soFavoritos || favoritos.has(carro.slug));
+    });
+
+    $("#estoqueContagem").textContent =
+      `${filtrados.length} veículo${filtrados.length === 1 ? "" : "s"} encontrado${filtrados.length === 1 ? "" : "s"}`;
+
+    $("#gradeEstoque").innerHTML = filtrados.length
+      ? filtrados.map(cardHTML).join("")
+      : '<p class="sem-resultados">Nenhum veículo corresponde aos filtros.</p>';
+
+    ligarAcoesCards($("#gradeEstoque"));
+  }
+
+  function atualizarComparador() {
+    const barra = $("#barraComparacao");
+    barra.hidden = comparar.length === 0;
+    $("#comparacaoContagem").textContent = `${comparar.length} de 2 veículos selecionados`;
+    $("#abrirComparacao").disabled = comparar.length !== 2;
+  }
+
+  function mostrarComparacao() {
+    const selecionados = comparar.map(slug => VEICULOS.find(carro => carro.slug === slug)).filter(Boolean);
+    if (selecionados.length !== 2) return;
+
+    const linhas = [
+      ["Veículo", carro => `${carro.marca} ${carro.nome}`],
+      ["Preço", carro => dinheiro(carro.preco)],
+      ["Ano", carro => carro.ano],
+      ["Quilometragem", carro => `${carro.km.toLocaleString("pt-BR")} km`],
+      ["Combustível", carro => carro.combustivel],
+      ["Câmbio", carro => carro.cambio]
+    ];
+
+    $("#tabelaComparacao").innerHTML = `
+      <table class="tabela-comparacao">
+        <thead><tr><th>Detalhe</th>${selecionados.map(carro => `<th>${escapar(carro.marca)} ${escapar(carro.nome)}</th>`).join("")}</tr></thead>
+        <tbody>${linhas.map(([rotulo, obter]) => `
+          <tr><th>${rotulo}</th>${selecionados.map(carro => `<td>${escapar(obter(carro))}</td>`).join("")}</tr>
+        `).join("")}</tbody>
+      </table>
+    `;
+
+    $("#dialogoComparacao").showModal();
+  }
+
+  function configurarMenu() {
+    const botao = $("#menuBotao");
+    const menu = $("#menuPrincipal");
+
+    botao.addEventListener("click", () => {
+      const aberto = menu.classList.toggle("aberto");
+      botao.setAttribute("aria-expanded", String(aberto));
+      botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    });
+
+    menu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("aberto");
+        botao.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  function iniciar() {
+    popularFiltros();
+    sincronizarFiltrosDaURL();
+    configurarMenu();
+    inicializarFormulario();
+    configurarHero();
+    montarCarrosselRecentes();
+    renderEstoque();
+
+    $("#formFiltros").addEventListener("submit", evento => {
+      evento.preventDefault();
+      atualizarURLDosFiltros();
+      renderEstoque();
+    });
+
+    ["#buscarCarro", "#filtroMarca", "#filtroCombustivel", "#filtroCambio", "#filtroPreco"].forEach(seletor => {
+      $(seletor).addEventListener("change", () => {
+        atualizarURLDosFiltros();
+        renderEstoque();
+      });
+    });
+
+    $("#buscarCarro").addEventListener("input", () => {
+      atualizarURLDosFiltros();
+      renderEstoque();
+    });
+
+    $("#copiarBusca").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        exibirToast("Link da busca copiado");
+      } catch {
+        exibirToast("Copie o endereço da barra do navegador");
+      }
+    });
+
+    $("#mostrarFavoritos").addEventListener("click", evento => {
+      const botao = evento.currentTarget;
+      const ativo = botao.getAttribute("aria-pressed") !== "true";
+      botao.setAttribute("aria-pressed", String(ativo));
+      botao.textContent = ativo ? "♥ Ver todos os veículos" : "♡ Mostrar favoritos";
+      renderEstoque();
+      $("#estoque").scrollIntoView({ behavior: "smooth" });
+    });
+
+    $("#abrirComparacao").addEventListener("click", mostrarComparacao);
+    $("#fecharComparacao").addEventListener("click", () => $("#dialogoComparacao").close());
+
+    const slug = new URLSearchParams(location.search).get("carro");
+    if (slug) {
+      const carro = VEICULOS.find(item => item.slug === slug);
+      if (carro) abrirDetalhe(carro);
+    }
+  }
+
+  iniciar();
+</script>
+</body>
+</html>
